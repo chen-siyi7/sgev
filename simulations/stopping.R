@@ -41,10 +41,10 @@ for (g in seq_along(specs)) {
     max_log_error <- max(max_log_error, abs(log_e - direct))
     for (k in seq_along(levels)) {
       boundary <- log(1 / levels[k])
-      stopifnot(identical(log_e >= boundary, direct >= boundary))
-      hit <- is.na(times[, k, 1]) & log_e >= boundary
+      stopifnot(identical(log_e > boundary, direct > boundary))
+      hit <- is.na(times[, k, 1]) & log_e > boundary
       times[hit, k, 1] <- b
-      hit <- is.na(times[, k, 2]) & oracle >= boundary
+      hit <- is.na(times[, k, 2]) & oracle > boundary
       times[hit, k, 2] <- b
     }
     if (!anyNA(times)) break
