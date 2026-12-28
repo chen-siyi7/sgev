@@ -19,7 +19,6 @@ stopifnot(zero$log_out == 0, zero$log_in == 0,
           zero$lower == -Inf, zero$upper == Inf,
           is.na(zero$sgpv), zero$decision == "unresolved")
 
-# Independently evaluate the scalar formulas and compare the regression API.
 cases <- 0L
 for (sigma in c(.5, 1, 2)) for (tau in c(.01, .1, 1)) {
   for (alpha in c(.001, .05)) for (H in c(1, 100, 10000)) {

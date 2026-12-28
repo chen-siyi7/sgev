@@ -15,7 +15,6 @@ fit0 <- sgev_fit(state)
 near(sgev_box(fit0)$log_evalue, 0)
 stopifnot(!sgev_box(fit0)$reject, sgev_contrast(fit0, 1)$decision == "unresolved")
 
-# Nuisance means cancel before accumulation, even with alternating designs.
 matrices <- list()
 for (b in 1:8) {
   rho <- (-1)^b * 0.8
@@ -38,16 +37,13 @@ near(info$upper, H * (0.12 - 0.05)^2 / 2)
 partition <- sgev_partition(matrices, 1)
 near(partition$pooled - partition$local, partition$loss)
 
-# Output order is preserved when all predictors are targets.
 G <- matrix(c(3, 0.2, 0.2, 1), 2)
 permuted <- sgev_partition(list(G), c(2, 1))
 near(permuted$local, G[c(2, 1), c(2, 1)])
 
-# The same local score history must produce the same mixture decisions.
 direct <- sgev_update(sgev_start(1, 1), state$H, state$u)
 near(sgev_box(sgev_fit(direct))$log_evalue, sgev_box(fit)$log_evalue)
 
-# Singular targets: a mean of aliases is estimable, an individual coefficient is not.
 alias <- sgev_update(sgev_start(2, 1:2), 1000 * matrix(1, 2, 2), c(500, 500))
 alias_fit <- sgev_fit(alias)
 stopifnot(sgev_contrast(alias_fit, c(1, 0))$decision == "unresolved")
@@ -55,14 +51,12 @@ stopifnot(sgev_contrast(alias_fit, c(0.5, 0.5))$decision == "non-negligible")
 tiny <- sgev_start(2, 1)
 fails(sgev_update(tiny, diag(c(1, 1e-14)), c(0, 0)))
 
-# Boundary contact remains unresolved on the strict decision scale.
 near(sgev_sgpv(0.05, 0.1), 0)
 near(sgev_sgpv(-0.05, 0.05), 1)
 stopifnot(is.na(sgev_sgpv(-Inf, Inf)), is.na(sgev_sgpv(0, 0)))
 fails(sgev_sgpv(c(0, 1), 2))
 fails(sgev_contrast(fit, 0))
 
-# A supplied support function gives a lower convex e-value.
 coordinates <- drop(crossprod(fit$basis, fit$center))
 convex <- sgev_convex(fit, coordinates, function(v) 0.05 * sum(abs(v)))
 stopifnot(convex$log_evalue <= sgev_box(fit)$log_evalue + 1e-8)
@@ -70,7 +64,6 @@ zero <- sgev_convex(fit0, numeric(), function(v) 0)
 near(zero$log_evalue, 0)
 fails(sgev_convex(fit, coordinates, function(v) NA_real_))
 
-# Fixed-time mean under a boundary null, using reproducible Gaussian draws.
 set.seed(129)
 values <- replicate(2000, {
   H <- matrix(80, 1, 1)
