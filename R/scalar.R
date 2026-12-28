@@ -1,4 +1,3 @@
-# Vectorized scalar profiles for reduced Gaussian scores.
 sgev_scalar <- function(score, information, margin = 0.05, sigma = 1,
                         tau = 0.1, alpha = 0.05) {
   .scalar(margin, "margin")
@@ -40,7 +39,6 @@ sgev_scalar <- function(score, information, margin = 0.05, sigma = 1,
     log_out[positive] <- -D / 2 + pmax(abs(m) - margin, 0)^2 / (2 * v)
     log_in[positive] <- -D / 2 + pmax(margin - abs(m), 0)^2 / (2 * v)
   }
-  # Decisions use strict interval separation. Equality at a margin is unresolved.
   meaningful <- lower > margin | upper < -margin
   negligible <- lower > -margin & upper < margin
   decision <- rep("unresolved", length(score))
