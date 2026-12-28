@@ -1,4 +1,5 @@
 for (f in c("core.R","api.R","scalar.R")) source(file.path(root,"R",f))
+sys.source(file.path(root,"tests","scalar.R"), envir = new.env())
 fit_two <- function(H,s) sgev_fit(sgev_update(sgev_start(2,1:2),H,s))
 unresolved <- function(fit,c) {
   x <- sgev_contrast(fit,c)

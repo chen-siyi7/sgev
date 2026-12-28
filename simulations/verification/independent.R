@@ -238,7 +238,7 @@ for(g in 1:3) {
     statistics <- list(.5*(gap-penalty), drop(U%*%dr)-k*off)
     for(j in 1:2) {
       xx <- hits[,,j]
-      xx[is.na(xx) & outer(statistics[[j]],-log(st$levels),">=")] <- k
+      xx[is.na(xx) & outer(statistics[[j]],-log(st$levels),">")] <- k
       hits[,,j] <- xx
     }
   }
