@@ -139,7 +139,6 @@ sgev_box(fit, margin = 0.05)
 sgev_contrast(fit, contrast = 1, margin = 0.05)
 sgev_information(state$H, alternative = 0.12)
 
-# A feasible dual bound for the scalar interval null.
 v <- drop(crossprod(fit$basis, fit$center))
 sgev_convex(fit, coordinates = v, support = function(x) 0.05 * sum(abs(x)))
 sgev_sgpv(c(0.05, -0.05), c(0.1, 0.05))
