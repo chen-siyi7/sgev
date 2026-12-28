@@ -82,6 +82,10 @@ evaluation. Finite contrast intervals require full retained rank or exact column
 identities. Other contrasts return an unbounded interval, even if a mathematical
 range calculation could establish estimability by another argument.
 
+At a margin, \code{sgev_contrast} uses the same strict threshold and
+roundoff allowance as \code{\link{sgev_scalar}}. A numerical tie leaves
+the decision unresolved.
+
 Dual lower bounds use numerical roundoff allowances. These are floating-point
 implementations, not interval-arithmetic certificates. Inspect the primal-dual
 gap and optimizer convergence. Use log e-values to avoid overflow at large evidence.

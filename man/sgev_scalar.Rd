@@ -27,8 +27,11 @@ bound. Unrelated rows are not automatically protected against multiplicity.
 Zero information requires zero score. It returns an unbounded interval,
 zero log e-values, an unresolved decision, and an undefined (\code{NA}) SGPV.
 All calculations use the known variance. Log e-values avoid exponentiation
-at large evidence. Values at a floating-point threshold should be treated
-with numerical caution; strict interval comparisons determine the decision.
+at large evidence. Both this function and \code{sgev_contrast} require
+the log profile to exceed the log threshold and the interval to clear the
+margin by more than 32 times machine epsilon times the largest of the
+absolute center, radius and margin. Numerical ties remain unresolved.
+The reported endpoints and log profiles retain their computed values.
 }
 \value{A data frame with one row per input score. Columns are \code{estimate},
 \code{radius}, \code{lower}, \code{upper}, \code{log_out}, \code{log_in},
