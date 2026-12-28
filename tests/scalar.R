@@ -1,4 +1,4 @@
-library(sgev)
+if (!exists("sgev_scalar", mode = "function")) library(sgev)
 
 near <- function(a, b, tolerance = 1e-9) {
   stopifnot(isTRUE(all.equal(unname(a), unname(b), tolerance = tolerance)))
@@ -52,3 +52,28 @@ for (sigma in c(.5, 1, 2)) for (tau in c(.01, .1, 1)) {
 heterogeneous <- sgev_scalar(c(0, 20, -600), c(0, 100, 5000))
 stopifnot(nrow(heterogeneous) == 3, heterogeneous$decision[1] == "unresolved")
 cat("PASS:", cases, "scalar formula and regression API comparisons\n")
+
+contacts <- 0L
+for (H in c(40, 2000, 20000)) for (delta in c(.05, .001, 1)) {
+  r <- sgev_scalar(0, H, margin = delta)$radius
+  for (side in c(-1, 1)) for (direction in c(-1, 1)) {
+    center <- delta + direction * r
+    if (center <= 0) next
+    unit <- .Machine$double.eps * max(center, r, delta)
+    offsets <- c(-64, -16, 0, 16, 64)
+    scores <- side * H * (center + direction * offsets * unit)
+    scalar <- sgev_scalar(scores, H, margin = delta)
+    label <- if (direction == 1) "non-negligible" else "negligible"
+    expected <- ifelse(offsets > 32, label, "unresolved")
+    stopifnot(identical(scalar$decision, expected),
+              identical(scalar$meaningful, expected == "non-negligible"),
+              identical(scalar$negligible, expected == "negligible"))
+    for (j in seq_along(scores)) {
+      state <- sgev_update(sgev_start(1, 1), matrix(H), scores[j])
+      contrast <- sgev_contrast(sgev_fit(state), 1, delta)
+      stopifnot(contrast$decision == expected[j])
+      contacts <- contacts + 1L
+    }
+  }
+}
+cat("PASS:", contacts, "comparisons at and near the two margins\n")
