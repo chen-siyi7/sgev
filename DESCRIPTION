@@ -10,7 +10,8 @@ Description: Cohortwise nuisance elimination, normal-mixture e-values,
     box optimization, and a feasible-dual interface for convex hypotheses.
     Scores and information matrices are supplied by the user. Companion
     simulation scripts cover monitoring schedules, nuisance drift, paired
-    practical decisions, cohort size, and stopping-time comparisons.
+    practical decisions, cohort size, stopping times, variance calibration,
+    mixture scales, and variation in target effects.
 License: file LICENSE
 Encoding: UTF-8
 Depends: R (>= 4.1.0)

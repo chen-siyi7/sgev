@@ -1,0 +1,5 @@
+^simulations$
+^output$
+^.*[.]Rcheck$
+^.*[.]tar[.]gz$
+^[.]gitignore$
