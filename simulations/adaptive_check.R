@@ -1,5 +1,3 @@
-# Bounded-stopping likelihood identity under adaptive designs and nuisance.
-# This diagnostic is separate from the rejection rules.
 set.seed(26090921)
 check_reps <- if (getOption("sgev.simulation.mode") == "smoke") 1000L else 30000L
 max_cohorts <- 30L
@@ -13,7 +11,6 @@ stopped_at <- rep(max_cohorts, check_reps)
 for (b in seq_len(max_cohorts)) {
   ids <- which(active)
   if (!length(ids)) break
-  # Both quantities depend only on the common observed history.
   rho <- ifelse(sum_B[ids] >= 0, .85, -.2)
   gamma <- .25 * tanh(sum_B[ids] / 40)
   gamma0 <- gamma + rho * x

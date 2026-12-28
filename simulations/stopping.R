@@ -1,4 +1,3 @@
-# Stopping-time comparison under predictable nuisance effects.
 reps <- if (getOption("sgev.simulation.mode") == "smoke") 200L else 3000L
 horizon <- 6000L
 levels <- c(.05, .01, 1e-4, 1e-8, 1e-16, 1e-32)
@@ -22,7 +21,6 @@ for (g in seq_along(specs)) {
                  dimnames = list(NULL, NULL, c("Local mixture", "Supporting oracle")))
   max_error <- max_log_error <- 0
   for (b in seq_len(horizon)) {
-    # Each policy uses its own path's past, before the current innovations.
     D <- 1 + .5 * tanh(V / (1 + b))
     c1 <- .7 * tanh(V / (1 + b))
     c2 <- ifelse(U[, 1] >= U[, 2], .6, -.6)
@@ -39,7 +37,6 @@ for (g in seq_along(specs)) {
     max_error <- max(max_error, abs(recovered_U - U))
     log_e <- stopping_log_e(recovered_U, b, spec, tau)
     oracle <- drop(recovered_U %*% direction) - b * intercept
-    # Coupling to the homogeneous local experiment must preserve all decisions.
     direct <- stopping_log_e(U, b, spec, tau)
     max_log_error <- max(max_log_error, abs(log_e - direct))
     for (k in seq_along(levels)) {

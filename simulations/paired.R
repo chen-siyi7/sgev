@@ -1,5 +1,3 @@
-# First practical declaration from a common Gaussian-mixture confidence sequence.
-# Run through simulations/run.R.
 options(stringsAsFactors = FALSE)
 RNGkind("Mersenne-Twister", "Inversion", "Rejection")
 set.seed(250919)
@@ -15,7 +13,6 @@ lambda <- sigma^2 / tau^2
 ratios <- c(0, .5, 1, 1.5, 2, 3)
 correlations <- c(0, .8)
 
-# Standardized score innovations are shared by all effects and correlations.
 innovations <- matrix(rnorm(reps * looks), nrow = reps)
 interval <- function(count) {
   c(if (count == 0) 0 else qbeta(.025, count, reps - count + 1),
@@ -28,7 +25,7 @@ for (rho in correlations) {
   for (ratio in ratios) {
     beta <- ratio * delta
     score <- numeric(reps)
-    first <- integer(reps) # 0 unresolved, 1 meaningful, 2 negligible
+    first <- integer(reps)
     sample_size <- rep(horizon, reps)
     any_out <- any_in <- rep(FALSE, reps)
     for (k in seq_len(looks)) {
@@ -41,7 +38,6 @@ for (rho in correlations) {
       out <- -D / 2 + pmax(abs(estimate) - delta, 0)^2 / (2 * v) > log(1 / alpha)
       inward <- -D / 2 + pmax(delta - abs(estimate), 0)^2 / (2 * v) > log(1 / alpha)
       implemented <- sgev_scalar(score, information, delta, sigma, tau, alpha)
-      # Independent interval implementation, with the same strict conventions.
       lower <- estimate - radius
       upper <- estimate + radius
       stopifnot(identical(out, lower > delta | upper < -delta),
@@ -57,7 +53,6 @@ for (rho in correlations) {
       first[hit & out] <- 1L
       first[hit & inward] <- 2L
     }
-    # At the margin both strict declarations are false.
     false_ever <- if (beta < delta) any_out else if (beta > delta) any_in else any_out | any_in
     false_first <- if (beta < delta) first == 1L else if (beta > delta) first == 2L else first != 0L
     counts <- c(sum(first == 1L), sum(first == 2L), sum(first == 0L))

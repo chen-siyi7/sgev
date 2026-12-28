@@ -1,10 +1,3 @@
-# Same-target comparisons. All settings are fixed before Monte Carlo sampling.
-# The invariant comparator implements Corollary 4.3 of Lindon et al. (2025),
-# arXiv:2210.08589v5 (revised 7 July 2025), using fixed Phi.
-# Its pointwise likelihood formula is Theorem 4.1, equation (9), in that version.
-# https://arxiv.org/abs/2210.08589v5
-# The related JASA article appeared in 2026; result numbers here refer to v5.
-# No asymptotic sample g-prior is used.
 RNGkind("Mersenne-Twister", "Inversion", "Rejection")
 set.seed(26090819)
 reps <- if (getOption("sgev.simulation.mode") == "smoke") 200L else 3000L
@@ -18,10 +11,6 @@ method_names <- c("Local mixture", "Scheduled joint SGPV",
                   "Invariant t-mixture", "Spending joint SGPV",
                   "Calibrated joint region")
 
-# Finite-schedule Gaussian maximum-radius calibration. This is an independent
-# Monte Carlo tolerance bound, not tuning against the performance paths.
-# With probability >=1-eta the fixed boundary's noncoverage is <=alpha-eta.
-# Accounting for calibration failure gives unconditional error <=alpha.
 set.seed(26090951)
 calibration_reps <- if (getOption("sgev.simulation.mode") == "smoke") 10000L else 200000L
 eta <- .001
@@ -47,8 +36,6 @@ write.csv(data.frame(looks = schedules, critical = critical,
 rm(W, maximum)
 set.seed(26090819)
 
-# Return the common confidence-region geometry. A nonpositive direction makes
-# the ellipsoid shortcut unavailable; returning no certificate is conservative.
 invariant_geometry <- function(H, n, parameters, level, phi = 100) {
   d <- nrow(H); nu <- n - parameters
   stopifnot(nu > 0, all(eigen(H, symmetric = TRUE)$values > 0))
@@ -63,8 +50,6 @@ invariant_geometry <- function(H, n, parameters, level, phi = 100) {
        nu = nu)
 }
 
-# Verify the confidence-boundary inversion against the authors' pointwise
-# formula, independently of the simulation outcomes.
 Hcheck <- matrix(c(1000, 250, 250, 1000), 2)
 acheck <- invariant_geometry(Hcheck, 1200, 20, alpha)
 direction <- c(1, -.4)
@@ -93,8 +78,6 @@ for (rho in c(0, .9)) {
   for (index in seq_along(times)) {
     n <- times[index]
     new_score <- matrix(rnorm(reps * p), reps, p) %*% chol_inc
-    # Exact joint Gaussian sufficient statistics from a fixed full-rank design.
-    # The residual sum of squares in a fresh cohort is independent chi-square.
     noise_yty <- noise_yty + rowSums((new_score %*% inv_inc) * new_score) +
       rchisq(reps, increment - p)
     noise_score <- noise_score + new_score
@@ -168,9 +151,6 @@ saveRDS(list(first = paths, methods = method_names, schedules = schedules,
   effects = effects, effect_names = effect_names, horizon = horizon),
   "results/sequential_replicates.rds", version = 3)
 
-# Fixed-total-sample batching study. Every partition uses the same design and
-# Gaussian outcome paths. Zero information at saturation is a structural fact,
-# not a small-eigenvalue approximation.
 set.seed(26090820)
 n_batch_total <- 640L
 q <- 8L
@@ -199,7 +179,6 @@ for (bi in seq_along(batch_sizes)) {
     } else {
       stopifnot(qr(XB[rows, , drop = FALSE])$rank == q)
       residual <- qr.resid(qr(XB[rows, , drop = FALSE]), XA[rows])
-      # Cross-check the score-summary implementation on each supported cohort.
       hscore <- local_group_increment(crossprod(X[rows, , drop = FALSE]),
                                       rep(0, q + 1), 1L)$H
       stopifnot(abs(hscore - sum(residual^2)) < 1e-8)

@@ -1,4 +1,3 @@
-# Fixed-alpha operating characteristics. No tuning uses performance paths.
 RNGkind("Mersenne-Twister", "Inversion", "Rejection")
 set.seed(26090981)
 reps <- if (getOption("sgev.simulation.mode") == "smoke") 200L else 5000L

@@ -1,5 +1,3 @@
-# Nuisance-drift comparison using base R.
-
 RNGkind("Mersenne-Twister", "Inversion", "Rejection")
 set.seed(26090920)
 
@@ -107,7 +105,6 @@ for (rho in rho_grid) {
           is.na(first[, scenario_index, method_index])
         first[new, scenario_index, method_index] <- b * cohort_n
       }
-      # Compare the vectorized scalar reduction with full-score elimination.
       mean_b <- drop(Gb %*% beta_by_scenario[scenario_index, ])
       direct <- local_group_increment(Gb, noise[1, ] + mean_b, 1L)
       expected <- noise[1, 1] - signed_rho * noise[1, 2] + hb * target

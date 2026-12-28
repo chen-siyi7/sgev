@@ -1,6 +1,3 @@
-# Restyle the five manuscript figures from saved numerical summaries.
-# No simulation is run and no numerical value is changed.
-
 options(stringsAsFactors = FALSE)
 
 data_dir <- "results"
@@ -87,7 +84,6 @@ common_x_label <- function(label) {
         cex = .94, col = axis_ink)
 }
 
-# Figure 1: monitoring schedules.
 method_colors <- c(
   "Local mixture" = blue,
   "Scheduled joint SGPV" = ink,
@@ -167,7 +163,6 @@ bottom_legend(.12, names(method_colors), method_colors, method_shapes,
               method_lines, 3)
 dev.off()
 
-# Figure 2: nuisance heterogeneity.
 drift_colors <- c("Local mixture" = blue,
                   "Pooled common-model mixture" = ink)
 drift_shapes <- c("Local mixture" = 16,
@@ -225,7 +220,6 @@ legend_panel(
 common_x_label("Information retained")
 dev.off()
 
-# Figure S1: cohort size.
 z_batch <- subset(batch_results, method == "Local mixture")
 batch_ticks <- c(4, 16, 64, 640)
 batch_axis <- function() {
@@ -277,7 +271,6 @@ legend_panel(
 common_x_label("Cohort size")
 dev.off()
 
-# Figure S2: stopping efficiency.
 geometry_labels <- c(
   diagonal_box = "Full-rank box",
   singular_box = "Rank-one box",
@@ -314,7 +307,6 @@ legend_panel(
 common_x_label(expression(-log[10](epsilon)))
 dev.off()
 
-# Figure S3: behavior near the practical margin.
 near_colors <- c("Fixed scale" = blue, "Scale mixture" = ink,
                  "Stitched boundary" = reference_ink)
 near_shapes <- c("Fixed scale" = 16, "Scale mixture" = 2,

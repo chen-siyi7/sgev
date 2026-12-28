@@ -1,4 +1,3 @@
-# Shared simulation summaries and scalar comparator formulas.
 binomial_interval <- function(rate, reps, level = .95) {
   count <- round(rate * reps)
   tail <- (1 - level) / 2

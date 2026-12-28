@@ -1,5 +1,3 @@
-# Geometry used only in the constant-local-information experiment.
-# sigma = 1. All rows of m are target estimates.
 stopping_specs <- function() {
   v <- c(1, -1) / sqrt(2)
   Q <- matrix(c(1, 1, -1, 1), 2) / sqrt(2)
@@ -20,8 +18,6 @@ ellipse_project <- function(m, radii) {
     x <- m[outside, , drop = FALSE]
     lo <- numeric(nrow(x))
     hi <- sqrt(rowSums(sweep(x, 2, radii, "*")^2))
-    # The upper endpoint is feasible. Fixed iterations avoid data-dependent
-    # accuracy settings. A feasible support-function dual is used for rejection.
     for (i in seq_len(45)) {
       mid <- (lo + hi) / 2
       norm2 <- rowSums(sweep(x, 2, radii, "*")^2 /
@@ -58,7 +54,6 @@ stopping_log_e <- function(U, b, spec, tau = .1) {
     z <- ellipse_project(m, spec$radii)
     d <- m - z
     support <- sqrt(rowSums(sweep(d, 2, spec$radii, "*")^2))
-    # Evaluating any feasible dual direction gives a lower bound on q.
     q <- b^2 / (b + lambda) * pmax(0, 2 * rowSums(d * m) - rowSums(d^2) - 2 * support)
     determinant <- 2 * log1p(b / lambda)
   }
