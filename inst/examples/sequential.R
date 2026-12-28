@@ -1,4 +1,3 @@
-# A self-contained simulation using the installed package.
 library(sgev)
 set.seed(20260912)
 state <- sgev_start(2, target = 1, sigma = 1, tau = 0.1)
