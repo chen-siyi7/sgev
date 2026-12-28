@@ -126,9 +126,13 @@ sgpv <- function(lower, upper, delta) {
   ans
 }
 
-decisions <- function(center, radius, delta) {
-  list(non_negligible = abs(center) - radius > delta,
-       negligible = abs(center) + radius < delta)
+decisions <- function(center, radius, delta, log_out, log_in, alpha) {
+  gap <- abs(center) - delta
+  guard <- 32 * .Machine$double.eps * pmax(abs(center), radius, delta)
+  cutoff <- log(1 / alpha)
+  valid <- is.finite(center) & is.finite(radius)
+  list(non_negligible = valid & gap - radius > guard & log_out > cutoff,
+       negligible = valid & -gap - radius > guard & log_in > cutoff)
 }
 
 nuisance_inverse <- function(G, outside, tol = 1e-10) {

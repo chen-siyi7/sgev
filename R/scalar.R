@@ -39,8 +39,9 @@ sgev_scalar <- function(score, information, margin = 0.05, sigma = 1,
     log_out[positive] <- -D / 2 + pmax(abs(m) - margin, 0)^2 / (2 * v)
     log_in[positive] <- -D / 2 + pmax(margin - abs(m), 0)^2 / (2 * v)
   }
-  meaningful <- lower > margin | upper < -margin
-  negligible <- lower > -margin & upper < margin
+  flags <- decisions(estimate, radius, margin, log_out, log_in, alpha)
+  meaningful <- flags$non_negligible
+  negligible <- flags$negligible
   decision <- rep("unresolved", length(score))
   decision[meaningful] <- "non-negligible"
   decision[negligible] <- "negligible"

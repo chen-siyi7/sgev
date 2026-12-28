@@ -94,7 +94,8 @@ sgev_contrast <- function(fit, contrast, margin = 0.05) {
   profiles <- profile_log_e(fit, contrast, margin)
   decision <- "unresolved"
   if (is.finite(interval["radius"])) {
-    flags <- decisions(unname(interval["center"]), unname(interval["radius"]), margin)
+    flags <- decisions(interval[["center"]], interval[["radius"]], margin,
+                       profiles[["non_negligible"]], profiles[["negligible"]], fit$alpha)
     if (flags$non_negligible) decision <- "non-negligible"
     if (flags$negligible) decision <- "negligible"
   }
